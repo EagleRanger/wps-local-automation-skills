@@ -3,6 +3,9 @@ name: wps-local-sync
 description: Use local WPS Office on Windows to safely inspect, edit, format, export, and reopen-verify DOCX, XLSX, and PPTX files when the user asks to use WPS, synchronize AI work with the installed desktop app, preserve WPS compatibility, or troubleshoot a WPS-native document workflow. Do not use for ordinary file-only authoring when WPS-native execution or compatibility is irrelevant.
 ---
 
+运行要求为 PowerShell 7、WPS 和隔离的 wps-cli。后端尚未部署时先读 [接入说明](references/bridge-setup.md)。前台截图、OCR 和模拟操作均须当前用户就本次目标明确授权。
+
+
 # WPS Local Sync
 
 Use WPS itself as the compatibility and execution layer. Keep artifact-specific skills in charge of document, spreadsheet, presentation, or PDF quality; this skill adds the local WPS bridge, native reopen verification, and safe UI fallback.
@@ -38,7 +41,9 @@ Run the wrapper in the actual Windows user context and follow the current tool p
 
 Expect JSON for operational commands. Treat a zero exit code or `success: true` as command evidence only, not final acceptance.
 
-## Use the UI fallback without taking over the desktop
+## UI fallback requires current, explicit authorization
+
+Prefer the background route. A dialog, an error, or an existing window does not authorize UI access. Explain the gap and obtain current permission for the exact target, actions and timing before the first screenshot, OCR or simulated input. Stop if scope or focus changes.
 
 1. Capture a fresh screenshot and verify the WPS app, document name, and active dialog.
 2. Perform one bounded mouse or keyboard action.
@@ -46,7 +51,7 @@ Expect JSON for operational commands. Treat a zero exit code or `success: true` 
 4. Stop if the target identity, button meaning, focus, or resulting state is ambiguous.
 5. Never run an uninterrupted click sequence or reuse stale coordinates after the window changes.
 
-The user permits screenshots, OCR, and simulated input, but not uncontrolled pointer capture. Keep the interaction short and observable.
+Never inherit the author’s permissions. Keep authorized interaction short and observable. Do not take uncontrolled pointer capture.
 
 ## Acceptance gate
 

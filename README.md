@@ -1,5 +1,14 @@
 # WPS 本地自动化与报告排版
 
+## 2026-12-12 · snapshot-20261212-r1
+
+[下载本次 Git 源码 ZIP](https://github.com/EagleRanger/wps-local-automation-skills/archive/refs/heads/main.zip) · [历史正式包 v1.0.0](https://github.com/EagleRanger/wps-local-automation-skills/releases/tag/v1.0.0)
+
+- 截图、OCR 和模拟输入需要本次任务明确授权，不能沿用发布者的授权。
+- 安装前一次检查所有选中项，存在冲突时不提前复制。先在解压后的项目根运行 `pwsh -File ./install.ps1 -All -WhatIf`，核对后再去掉 `-WhatIf`。
+- 单装同步工具可参考[后端接入](skills/wps-local-sync/references/bridge-setup.md)。两份调用脚本均需 PowerShell 7。报告工作流清单已复核全部 58 个文件。
+- 已核验离线安装与冲突、重复安装和后端缺失的处理。实际 WPS 连接、写入及重开仍需在接收方电脑验收。
+
 WPS 本地自动化 Skill：Writer / Calc / Impress 操作、报告排版、会话准入与并发租约；含可迁移 wps-cli 后端。
 
 <!-- project-support:start -->
@@ -15,10 +24,10 @@ WPS 本地自动化 Skill：Writer / Calc / Impress 操作、报告排版、会�
 
 ## 下载与安装
 
-从[本项目 Release](https://github.com/EagleRanger/wps-local-automation-skills/releases/latest) 下载独立 ZIP，解压后运行：
+使用本页上方的 Git 源码 ZIP，解压并核对预览后，在项目根执行下列命令。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -All
+pwsh -File .\install.ps1 -All
 ```
 
 安装器只复制本仓库的 2 个 Skill，可通过 `-Skill` 选装或 `-Destination` 指定目录。

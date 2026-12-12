@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true, Position = 0, ValueFromRemainingArguments = $true)]
     [string[]]$CommandArgs,
@@ -30,6 +30,7 @@ function Get-AutomationWpsProcesses {
     })
 }
 
+if ($PSVersionTable.PSVersion.Major -lt 7) { throw '请使用 PowerShell 7 (pwsh)。' }
 $projectRoot = $env:WPS_LOCAL_AI_HOME
 if ([string]::IsNullOrWhiteSpace($projectRoot)) {
     Write-JsonError -Code 'WPS_LOCAL_AI_HOME_MISSING' -Message '未设置 WPS_LOCAL_AI_HOME，无法定位隔离安装的 wps-cli。' -Details @{ expected_environment = 'WPS_LOCAL_AI_HOME' }
