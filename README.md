@@ -1,10 +1,14 @@
 # WPS 本地自动化与报告排版
 
+## v1.0.2 更新
+
+交付前核对当前文件、页数和逐页检查记录。新版混用旧版视觉或几何检查结果、漏报实际页数时会提示复查。旧版页面确需沿用时按回执说明提供依据。PDF 计页需要 pypdf 或 PyMuPDF。工具核对记录，版面效果仍需查看实物。
+
 用于 WPS Writer、Calc 和 Impress 的两个 Skill，提供本地操作、报告排版和并发会话管理。随包提供可迁移的 wps-cli 后端。
 
-[下载最新正式安装包](https://github.com/EagleRanger/wps-local-automation-skills/releases/latest) · [查看所有版本](https://github.com/EagleRanger/wps-local-automation-skills/releases) · [下载 2026-12-12 固定实现源码](https://github.com/EagleRanger/wps-local-automation-skills/archive/8f5afd6df90908a815a9109ef26e5d385538027c.zip)
+[下载最新正式安装包](https://github.com/EagleRanger/wps-local-automation-skills/releases/latest) · [查看所有版本](https://github.com/EagleRanger/wps-local-automation-skills/releases)
 
-请选择发布页 **Assets** 中以 `wps-local-automation-skills-v` 开头的 ZIP，按该版本说明核对 SHA-256。GitHub 自动生成的 Source code 用于查看源码。上方固定源码对应 [8f5afd6](https://github.com/EagleRanger/wps-local-automation-skills/commit/8f5afd6df90908a815a9109ef26e5d385538027c)，与本次更新的安装器和两个 Skill 文件一致。
+请选择发布页 **Assets** 中以 `wps-local-automation-skills-v` 开头的 ZIP，按该版本说明核对 SHA-256。GitHub 自动生成的 Source code 用于查看源码。
 
 ## 2026-12-12 更新
 
@@ -25,7 +29,7 @@
 
 ## 安装与验证
 
-以 v1.0.1 为例，在 PowerShell 7 中用 `Get-FileHash -Algorithm SHA256 -LiteralPath '.\wps-local-automation-skills-v1.0.1-20261212.zip'` 核对下载文件。解压到新目录，进入包含 `install.ps1` 的目录。v1.0.1 安装包可在解压后核对清单，再预览安装。
+以 v1.0.2 为例，在 PowerShell 7 中用 `Get-FileHash -Algorithm SHA256 -LiteralPath '.\wps-local-automation-skills-v1.0.2-20261226.zip'` 核对下载文件。解压到新目录，进入包含 `install.ps1` 的目录。v1.0.1 安装包可在解压后核对清单，再预览安装。
 
 ```powershell
 python -B .\verify_distribution.py

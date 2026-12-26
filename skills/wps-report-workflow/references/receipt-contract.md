@@ -24,8 +24,14 @@ python -B <skill目录>/scripts/test_release_receipt.py
 - delivery的`materials`：`expected_ids`来自独立源清单；`items`每项含`id`、`disposition`、`source_checked`、`first_checked`、`last_checked`、`next_boundary_checked`、`output_pages`和`evidence`。disposition为`retained`或`user_removed`；后者另附`removal_instruction`且output_pages为空。原稿确缺/转换遗漏等未解项不能伪填retained。
 - delivery的`visual`：`normal_reading_size:true`、`reviewed_pages`覆盖全部物理页、`evidence`为实看或合规继承记录；集合覆盖不能证明实际看过。
 
+## 同版证据与复用
+
+- 候选或快照为 PPTX、PPTM、PPSX、PPSM 或 PDF 时，页数按实际演示列表或 PDF 物理页核；PDF 需要可用的 pypdf 或 PyMuPDF，无法读取就不放行。DOCX 本身不能据此断言实际分页，须另验真实导出。导出件与候选的每一次修改都需重新绑定。
+- 上述可数页场景中，geometry（两阶段）及 visual（交付）必须绑定当前候选的 `input_sha256`。JSON 证据要在文件内提供，交付时还需在文件内给出覆盖全部物理页的 `pages`；其他文件在引用中提供绑定。已声明的页数、指纹及适用页范围不能与本版冲突。不能只把旧证据改名或改外层引用。
+- 复用已审页时，当前 visual JSON 用 `direct_pages` 和 `inherited_pages` 无交集地覆盖审阅页。用 `previous_artifact` 引用旧稿、`previous_review` 引用对应的正常尺寸记录。核实前版直接阅读过该页、新旧 `conditions_sha256` 相同、双方 `full_pages` 中对应页的整页导出文件指纹一致。每张导出图的引用须绑定本版 `input_sha256`、页码 `page` 和 `full_resolution:true`。这组字段放在已核指纹的视觉证据内，不放在外层 visual。任一条件不明就重查该页。文件一致不代替核实实际来源、导出条件和人工阅读。
+
 ## 补充排版证据放在哪里
 
 沿用既有证据文件：geometry记录版心/字体/段落/图片等测量与边界；reference_fidelity记录同尺度范本对照及残差；preview_fidelity记录真实媒体与比例；samples记录完整目录分页和高风险页型；visual记录每页观察/继承依据及相邻边界；reopen记录正式路径读回。
 
-检查器不直接解析DOCX/PDF、不测字体、不识别遮挡、不证明来源清单无漏项，也不自动执行保存或视觉审查。成功只能称`receipt_consistent`，不能称“全册无错误”。
+检查器只核适用格式的页数和证据一致性，不判读 DOCX/PDF 正文或版式，不证明来源清单无漏项，也不自动执行保存或视觉审查。成功只能称 `receipt_consistent`，不能称“全册无错误”。
