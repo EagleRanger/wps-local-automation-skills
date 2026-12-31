@@ -1,8 +1,7 @@
 {
   "name": "wps-report-workflow",
-  "version": "1.0.1",
+  "version": "1.1.2",
   "files": {
-    "SKILL.md": "2edcbeba8271806bc8b0c750cc1816075bdcfc15c2173c7d49ba192ee68af73b",
     "agents/openai.yaml": "c093e7089f425bd7011b1f67f6e1c69483d9c23d075e54b2c17038cf8bef607f",
     "references/01-template-design.md": "4287fe4a0a582ab29251298a7ae651b4da76f753b17d0bac3134eb736158c0be",
     "references/02-fill-and-run.md": "5f5a3b0429c0c6322d3082ba859667bb46ccccfe3940a15e13d3bf3096e89a21",
@@ -15,13 +14,14 @@
     "references/tracked-editing.md": "9a4eb14990579cbe223c84b62355c50fa53b17e6a7241e9858959862d0937ff7",
     "references/wps-runtime.md": "d3bc180afba6261eb5efc0bfa72ccd594ac12a8780a92d058c86786592b006d8",
     "scripts/check_release_receipt.py": "aaaf8e6f1732d8901ed72f91592268b78f126bdc92d60660909a85490baf2afb",
-    "scripts/check_title_transcription.py": "63e077880c87bfdf584a915d5232b467bb5563cf8503f46152808b6f113a4de1",
+    "scripts/check_title_transcription.py": "1824e74513a09869fdda17f46e8ded609d0a862a5ceb21cf2a0b913c1e9ba5e3",
     "scripts/invoke_wps_cli.ps1": "111d099ed6ee09bf48b3bd1b5832ce75dce66008cd764a0cd6a9579dce9e70fe",
     "scripts/test_release_receipt.py": "1604d2d109d99764aef01241f93deafe968cc483ab16162924adb755cf8b379c",
-    "scripts/test_title_transcription.py": "fdf4c0f784abbbb5a3125dd01c2163f62b155ee7892b55f789cf7e5a0d1ef5ef",
+    "scripts/test_title_transcription.py": "36d155907a03b10698aaf91cdc44a26c6b3a4b3c0c1386f79ad3411083cf2406",
+    "SKILL.md": "7a8836a5b6655a862bd8b8ed54e33b1528ac0ba6edc66b78d9239c6a360718ce",
     "vendor/wps-cli/LICENSE": "a1e2876cf69564b0a57a9bbd8a10b5aa46bf58ad9c392a0a78faf9f171d3ed66",
-    "vendor/wps-cli/README.md": "681876c15d1a76919e6bc1f42b0a11a1d05d8f7dd35ff44baa135a40edbc3bee",
     "vendor/wps-cli/pyproject.toml": "279719d243d0d59c13c0b28d899a2b4d8e6fb04dd5d50561ac2541858162c6f5",
+    "vendor/wps-cli/README.md": "681876c15d1a76919e6bc1f42b0a11a1d05d8f7dd35ff44baa135a40edbc3bee",
     "vendor/wps-cli/src/wps_cli/__init__.py": "079dd6b84d780c581fdb115f9fd1f157bdf68fb2a9f7daf66044256375a88435",
     "vendor/wps-cli/src/wps_cli/backends/__init__.py": "b4b45de960f881ea38bdd73908201b434d18a478253576e353b0a3202aa5f071",
     "vendor/wps-cli/src/wps_cli/backends/base.py": "d23935b3e81c784346e665a91b5008b603de26e0fca1efd5120a2b151313cee2",
@@ -62,10 +62,5 @@
     "vendor/wps-cli/src/wps_cli/utils/path_utils.py": "b46051d39589c1bcc2959a3688ab6b56c586375e531b92f45e4310819750c220"
   },
   "limits": "No fresh-machine WPS deployment test; WPS, Python and dependencies are external; no business artifacts bundled.",
-  "upstream_validation": {
-    "receipt_regressions": 41,
-    "title_regressions": 14,
-    "scope": "Offline examples only. No live WPS session or user files."
-  },
-  "snapshot": "snapshot-20261226-r1"
+  "snapshot": "snapshot-20261231-r1"
 }

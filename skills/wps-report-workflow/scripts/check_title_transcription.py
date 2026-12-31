@@ -36,6 +36,14 @@ def check(data):
     with zipfile.ZipFile(data['artifact']['path']) as z:
         root = ET.fromstring(z.read('word/document.xml'))
     paras = root.findall('.//w:p', NS)
+    # Keep declared global paragraph indices; nested/revision variants are not ordinary body titles.
+    complex_tags = {f'{{{NS["w"]}}}'+tag for tag in ('txbxContent','del','ins','moveFrom','moveTo')}
+    complex_tags.add('{http://schemas.openxmlformats.org/markup-compatibility/2006}AlternateContent')
+    # A fallback may wrap a whole paragraph or only runs inside it.
+    complex_tags.update('{'+NS['w']+'}'+tag for tag in
+                        ('vanish','webHidden','fldChar','fldSimple','sym','drawing','pict','pPrChange','rPrChange'))
+    excluded = {para for branch in root.iter() if branch.tag in complex_tags
+                for para in branch.iter('{'+NS['w']+'}p')}
     results = []
     for item in items:
         if not re.fullmatch(r'\d+(?:-\d+)+', item['id']):
@@ -50,7 +58,7 @@ def check(data):
         if type(idx) is not int or not 0 <= idx < len(paras):
             raise ValueError('输出段落定位失效')
         para = paras[idx]
-        if any(para.find('.//w:' + tag, NS) is not None for tag in ('del', 'ins', 'vanish', 'webHidden', 'fldChar', 'fldSimple', 'txbxContent', 'sym', 'drawing', 'pict', 'pPrChange', 'rPrChange', 'moveFrom', 'moveTo')):
+        if para in excluded or any(child.tag in complex_tags for child in para.iter()):
             raise ValueError('复杂或非普通可见文字段落，须专项核验')
         raw_text = ''.join(t.text or '' for t in para.findall('.//w:t', NS)).strip()
         match = re.match(r'^附件\s*(\d+(?:\s*-\s*\d+)+)\s*(.*)$', raw_text, re.S)

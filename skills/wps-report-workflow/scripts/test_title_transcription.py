@@ -26,6 +26,27 @@ class TitleTests(unittest.TestCase):
             z.writestr('word/document.xml','<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r>'+extra+'<w:t>'+escape(text)+'</w:t></w:r></w:p></w:body></w:document>')
         self.data['artifact']=self.ref(self.doc)
     def test_exact(self): self.assertEqual(check(self.data)['status'],'transcription_matches')
+    def test_title_branch_scope(self):
+        with zipfile.ZipFile(self.doc) as z:
+            xml=z.read('word/document.xml').decode()
+        p=xml[xml.index('<w:p>'):xml.index('</w:p>')+6]
+        run=p[len('<w:p>'):-len('</w:p>')]
+        def fallback(value):
+            return ('<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" '
+                    'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"><mc:Choice Requires="w14"/>'
+                    '<mc:Fallback>'+value+'</mc:Fallback></mc:AlternateContent>')
+        for block,idx in [(fallback(p),0),('<w:p>'+fallback(run)+'</w:p>',0),
+                          ('<w:p><w:r><w:pict><w:txbxContent>'+p+'</w:txbxContent></w:pict></w:r></w:p>',1),
+                          ('<w:tbl><w:tr><w:tc>'+p+'</w:tc></w:tr></w:tbl>',0)]:
+            with self.subTest(block=block[:18]):
+                with zipfile.ZipFile(self.doc,'w') as z:
+                    z.writestr('word/document.xml',xml.replace(p,block))
+                self.data['artifact']=self.ref(self.doc)
+                self.data['items'][0]['paragraph_index']=idx
+                if block.startswith('<w:tbl>'):
+                    self.assertEqual(check(self.data)['status'],'transcription_matches')
+                else:
+                    with self.assertRaises(ValueError):check(self.data)
     def test_space_only(self):
         self.write('附件 3 - 1 - 1 关于工程\n涉河防洪影响情况意见的函')
         self.assertEqual(check(self.data)['status'],'transcription_matches')
